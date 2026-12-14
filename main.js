@@ -115,6 +115,9 @@ async function main() {
           } else if (ad.error_code === 30002) {
             printGreen("今天次数已用光")
             break
+          } else if (ad.error_code === 30000) {
+            printYellow("广告领取暂不可用(30000)，当天停止领取")
+            break
           } else {
             printRed(`第${i}次领取失败`)
             errorMsg[`${safeNickname} ad`] = summarizeResponse(ad)
