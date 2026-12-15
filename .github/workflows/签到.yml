@@ -2,7 +2,13 @@ name: 签到
 on:
   workflow_dispatch:
   schedule:
+    # 多点定时：北京 00:10 04:10 08:10 12:10 16:10 20:10，任一点跑成当天即完成
     - cron: '10 16 * * *'
+    - cron: '10 20 * * *'
+    - cron: '10 0 * * *'
+    - cron: '10 4 * * *'
+    - cron: '10 8 * * *'
+    - cron: '10 12 * * *'
 permissions:
   contents: read
   actions: write
